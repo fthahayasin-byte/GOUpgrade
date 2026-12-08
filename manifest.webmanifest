@@ -1,0 +1,16 @@
+{
+  "name": "Agenda Harian",
+  "short_name": "Agenda",
+  "description": "Jadwal kegiatan, tugas, keuangan, dan jadwal sholat pribadi.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#133a4d",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

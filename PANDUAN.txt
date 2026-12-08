@@ -1,0 +1,39 @@
+AGENDA HARIAN - VERSI APLIKASI HP (PWA)
+=======================================
+
+ISI FOLDER (unggah SEMUA file ini, jangan dalam bentuk zip):
+  index.html, manifest.webmanifest, sw.js,
+  icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+
+A. MENERBITKAN KE GITHUB PAGES (gratis)
+  1. Buat akun di https://github.com (lewat browser laptop lebih mudah).
+  2. Klik "+" > "New repository". Nama: agenda. Pilih Public. Klik "Create repository".
+  3. Klik "uploading an existing file". Seret semua file di atas. Klik "Commit changes".
+  4. Buka Settings > Pages. Pada "Source" pilih "Deploy from a branch",
+     branch "main", folder "/ (root)", lalu Save.
+  5. Tunggu 1-3 menit. Alamat aplikasi: https://NAMA-AKUN-ANDA.github.io/agenda/
+  Catatan: repository Public berarti KODE aplikasi bisa dilihat orang.
+  DATA Anda tidak ikut, karena data hanya tersimpan di HP Anda.
+
+B. MEMASANG DI HP
+  Android (Chrome): buka alamat tadi > menu titik tiga > "Instal aplikasi"
+                    atau "Tambahkan ke layar utama" > Instal.
+  iPhone (Safari):  buka alamat tadi > tombol Bagikan > "Tambahkan ke Layar Utama".
+
+C. MEMINDAHKAN DATA DARI VERSI CLAUDE
+  1. Di versi Claude: tab "Pengingat & cadangan" > "Unduh cadangan (.json)".
+  2. Di aplikasi HP: tab yang sama > "Pulihkan dari file" > pilih file .json tadi.
+
+D. PENGINGAT
+  - Paling andal: tab Pengingat > unduh file .ics > buka dengan Google Kalender.
+  - Tombol "Izinkan notifikasi" + "Aktifkan suara alarm": notifikasi muncul
+    selama aplikasi terbuka/masih berjalan di latar, tidak saat ditutup penuh.
+
+E. PENTING
+  - Data tersimpan HANYA di HP itu. Menghapus data browser/Chrome atau ganti HP
+    = data hilang. Unduh cadangan .json minimal seminggu sekali.
+  - Data di HP dan di laptop TIDAK tersinkron otomatis.
+
+F. MEMPERBARUI APLIKASI
+  Unggah ulang file yang berubah ke repository yang sama. Di sw.js, ubah
+  baris  const V='agenda-v1';  menjadi 'agenda-v2' (dst.) agar HP mengambil versi baru.
