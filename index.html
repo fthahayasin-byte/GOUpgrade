@@ -199,11 +199,10 @@ nav a[aria-current=page]{background:#fff;color:#14211f;border-color:#fff}
   <div class="card"><h2>Baca Al-Ma'tsurat</h2>
    <div class="seg" id="mtW"><button data-w="p" aria-pressed="true">Pagi</button><button data-w="s" aria-pressed="false">Sore</button></div>
    <div id="mtL"></div>
-   <div class="h3">Ayat Al-Qur'an di dalamnya</div><small class="mute">Dibuka langsung dari mushaf quran.com.</small>
-   <div id="mtQ"></div></div>
+   <small class="mute" style="display:block;margin-top:10px">Bacaan dibuka di almatsurat.com (tab baru, butuh internet).</small></div>
  </div>
  <div class="card" style="margin-top:14px"><h2>7 hari terakhir</h2><div class="scroll"><table class="mtw" id="mtWk"></table></div><div id="mtSt" style="margin-top:10px"></div></div>
- <p class="mute" style="font-size:14px">Teks bacaan tidak disimpan di aplikasi ini. Bagian ayat Al-Qur'an dibuka dari quran.com, sedangkan dzikir dan doanya dari artikel media yang memuat teks Arab, latin, dan artinya. Untuk kepastian lafaz, cocokkan dengan buku Al-Ma'tsurat yang Anda pegang.</p>
+ <p class="mute" style="font-size:14px">Teks bacaan tidak disimpan di aplikasi ini; semua bacaan dibuka dari almatsurat.com (versi Sugro dan Kubro, pagi dan petang). Untuk kepastian lafaz, cocokkan dengan buku Al-Ma'tsurat yang Anda pegang.</p>
 </section>
 
 <style>
@@ -532,9 +531,8 @@ $('#qKh').addEventListener('click',async e=>{const b=e.currentTarget,old=qb();if
  if(read>0){const d=qDay(today);await put({...d,pages:(d.pages||0)+read})}qInit=false;renderQuran();toast('Alhamdulillah, khatam ke-'+((old&&old.khatam||0)+1)+' tercatat.')});
 
 /* ---- al-ma'tsurat ---- */
-const MT_LINKS={p:[["Bacaan dzikir pagi Al-Ma'tsurat lengkap beserta artinya","tirto.id","https://tirto.id/bacaan-doa-dzikir-pagi-al-matsurat-lengkap-beserta-artinya-gvb8"],["Bacaan Al-Ma'tsurat Arab, latin, dan artinya untuk dzikir pagi dan petang","detikJateng","https://www.detik.com/jateng/berita/d-7532090/bacaan-al-matsurat-arab-latin-serta-artinya-untuk-dzikir-pagi-dan-petang"]],
- s:[["Zikir Al-Ma'tsurat sore sugro lengkap: Arab, latin, dan artinya","CNN Indonesia","https://www.cnnindonesia.com/edukasi/20250617143810-561-1240660/zikir-al-matsurat-sore-sugro-lengkap-arab-latin-dan-artinya"],["Bacaan Al-Ma'tsurat Arab, latin, dan artinya untuk dzikir pagi dan petang","detikJateng","https://www.detik.com/jateng/berita/d-7532090/bacaan-al-matsurat-arab-latin-serta-artinya-untuk-dzikir-pagi-dan-petang"]]};
-const MT_Q=[["Al-Fatihah","1","https://quran.com/1"],["Al-Baqarah 1–5","","https://quran.com/2/1-5"],["Al-Baqarah 255–257 (Ayat Kursi)","","https://quran.com/2/255-257"],["Al-Baqarah 284–286","","https://quran.com/2/284-286"],["Al-Ikhlas","3×","https://quran.com/112"],["Al-Falaq","3×","https://quran.com/113"],["An-Nas","3×","https://quran.com/114"]];
+const MT_LINKS={p:[["Al-Ma'tsurat Pagi Sugro","Ringkas · almatsurat.com","https://almatsurat.com/almatsurat-pagi-sugro"],["Al-Ma'tsurat Pagi Kubro","Lengkap · almatsurat.com","https://almatsurat.com/almatsurat-pagi-kubro"]],
+ s:[["Al-Ma'tsurat Petang Sugro","Ringkas · almatsurat.com","https://almatsurat.com/almatsurat-sore-sugro"],["Al-Ma'tsurat Petang Kubro","Lengkap · almatsurat.com","https://almatsurat.com/almatsurat-sore-kubro"]]};
 S.mtW=null;
 function renderMt(){const now=new Date(),ds=ymd(now),r=amDay(ds).done||{},pp=!!r['core-matsurat-p'],ss=!!r['core-matsurat-s'],hz=r['core-matsurat']==='h';
  if(!S.mtW){const n=cityNow(),nm=n.getHours()*60+n.getMinutes();S.mtW=nm<ptimes(n).asr?'p':'s'}
@@ -545,12 +543,11 @@ function renderMt(){const now=new Date(),ds=ymd(now),r=amDay(ds).done||{},pp=!!r
  $('#mtP').querySelector('small').textContent=pp?'selesai, ketuk untuk batal':'ketuk bila selesai';$('#mtS').querySelector('small').textContent=ss?'selesai, ketuk untuk batal':'ketuk bila selesai';
  $$('#mtW button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.mtW));
  $('#mtL').innerHTML=MT_LINKS[S.mtW].map(([t,s,u])=>`<a class="lk" target="_blank" rel="noopener" href="${u}"><span>${esc(t)}<small>${esc(s)}</small></span><span>Buka</span></a>`).join('');
- $('#mtQ').innerHTML=MT_Q.map(([t,x,u])=>`<a class="lk" target="_blank" rel="noopener" href="${u}"><span>${esc(t)}${x&&x!=='1'?`<small>dibaca ${x}</small>`:''}</span><span>Buka</span></a>`).join('');
  const pos=S.items.matsurat;if(document.activeElement!==$('#mtPos'))$('#mtPos').value=pos&&pos.pos||'';$('#mtPosT').textContent=pos&&pos.at?'Disimpan '+new Date(pos.at).toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
  let tb='<tr><th>Tanggal</th><th>Pagi</th><th>Sore</th><th>Status</th></tr>';for(let i=0;i<7;i++){const k=ymd(addD(now,-i)),x=amDay(k).done||{},a=!!x['core-matsurat-p'],b=!!x['core-matsurat-s'],h=x['core-matsurat']==='h';
   tb+=`<tr><td>${esc(i===0?'Hari ini':fD(pd(k),{weekday:'short',day:'numeric',month:'short'}))}</td><td><i class="dot ${h?'hz':a?'on':''}"></i></td><td><i class="dot ${h?'hz':b?'on':''}"></i></td><td style="color:${h?'var(--ok)':a||b?'var(--teal)':'var(--mute)'};font-weight:600">${h?'Halangan':a||b?'Terlaksana':'Belum'}</td></tr>`}
  $('#mtWk').innerHTML=tb;
- const m=ds.slice(0,7);let dp=0,dsr=0,done=0,days=0,hh=0;const co=amCore().find(a=>a.id==='core-matsurat');for(let d=1;d<=now.getDate();d++){const k=m+'-'+pad(d);if(!amOn(co,k))continue;days++;const x=amDay(k).done||{};if(x['core-matsurat']==='h'){hh++;continue}if(x['core-matsurat-p'])dp++;if(x['core-matsurat-s'])dsr++;if(x['core-matsurat-p']||x['core-matsurat-s'])done++}
+ const m=ds.slice(0,7);let dp=0,dsr=0,done=0,days=0,hh=0;let st0=amCoreSince();for(const x of all('ah'))if(x.date&&x.date<st0&&x.done&&(x.done['core-matsurat-p']||x.done['core-matsurat-s']||x.done['core-matsurat']))st0=x.date;for(let d=1;d<=now.getDate();d++){const k=m+'-'+pad(d);if(k<st0)continue;days++;const x=amDay(k).done||{};if(x['core-matsurat']==='h'){hh++;continue}if(x['core-matsurat-p'])dp++;if(x['core-matsurat-s'])dsr++;if(x['core-matsurat-p']||x['core-matsurat-s'])done++}
  let st=0;for(let i=0;;i++){const k=ymd(addD(now,-i)),x=amDay(k).done||{};if(x['core-matsurat-p']||x['core-matsurat-s']||x['core-matsurat']==='h')st++;else if(i===0)continue;else break;if(i>400)break}
  $('#mtSt').innerHTML=`<div class="row"><div class="b">Bulan ini</div><b class="num">${done} dari ${days-hh} hari${hh?' · '+hh+' halangan':''}</b></div><div class="row"><div class="b">Pagi · sore</div><b class="num">${dp} · ${dsr} kali</b></div><div class="row"><div class="b">Beruntun</div><b class="num">${st} hari</b></div>`}
 async function mtToggle(w){const ds=ymd(new Date()),day=amDay(ds),done={...(day.done||{})},k='core-matsurat-'+w;if(done[k])delete done[k];else{done[k]=true;if(done['core-matsurat']==='h')delete done['core-matsurat']}if(await put({...day,id:'ah-'+ds,kind:'ah',date:ds,done}))toast(done[k]?'Dzikir '+(w==='p'?'pagi':'sore')+' tercatat.':'Catatan dibatalkan.')}
